@@ -12,6 +12,8 @@
 #   button in oxiguitar-packages): a DRAFT release holding all of it.
 #   Publishing the draft starts publish.yml.
 name: Release
+# A run started by hand says in the list what it is for.
+run-name: ${{ inputs.systems && format('Release packages on {0}', inputs.systems) || '' }}
 
 on:
   pull_request:
