@@ -6,6 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-29
+
 ### Added
 
 - **Opens ABC notation** (`.abc`): notes, keys and modes, meters, tempos, repeats and endings, sections, voices, chord symbols, lyrics, grace notes, tuplets, ornaments, dynamics, drums, and tablature with any tuning and a capo.
