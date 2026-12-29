@@ -28,6 +28,7 @@ mod read;
 mod text;
 mod write;
 
+use std::borrow::Cow;
 use std::fmt;
 
 use oxiguitar_model::Score;
@@ -104,6 +105,14 @@ impl fmt::Display for ReadError {
 }
 
 impl std::error::Error for ReadError {}
+
+/// The text of a file. ABC is UTF-8 now, and was Latin-1 for most of its life.
+pub fn decode(data: &[u8]) -> Cow<'_, str> {
+    match std::str::from_utf8(data) {
+        Ok(text) => Cow::Borrowed(text),
+        Err(_) => Cow::Owned(data.iter().copied().map(char::from).collect()),
+    }
+}
 
 /// The songs of a text, in its order. A text with none that is marked as one
 /// (`X:`) is a single song.

@@ -14,8 +14,6 @@
 
 pub mod chooser;
 
-use std::borrow::Cow;
-
 use chooser::{Answer, Chooser};
 use oxiguitar_abc::{Entry, Listed, Part};
 use oxiguitar_model::{Score, wire};
@@ -37,7 +35,7 @@ pub fn read_score(
     data: &[u8],
     ask: impl FnOnce(&[Listed]) -> Answer,
 ) -> Result<(Score, Vec<LogEntry>), Error> {
-    let text = decode(data);
+    let text = oxiguitar_abc::decode(data);
     let songs = oxiguitar_abc::songs(&text);
     let song = match if songs.len() > 1 {
         ask(&songs)
@@ -64,14 +62,6 @@ pub fn read_score(
         });
     }
     Ok((imported.score, log))
-}
-
-/// ABC is UTF-8 now, and was Latin-1 for most of its life.
-fn decode(data: &[u8]) -> Cow<'_, str> {
-    match std::str::from_utf8(data) {
-        Ok(text) => Cow::Borrowed(text),
-        Err(_) => Cow::Owned(data.iter().copied().map(char::from).collect()),
-    }
 }
 
 /// Writes OxiGuitar's own score as ABC, with what the text can't hold.
