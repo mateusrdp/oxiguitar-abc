@@ -1,0 +1,68 @@
+{
+  "interface": "3.3",
+  "id": "oxiguitar.abc",
+  "name": "ABC",
+  "version": "0.0.0",
+  "description": "Reads and writes ABC notation (.abc), the text format folk tunes are shared in, and copies bars and beats as ABC.",
+  "authors": ["Mateus Rocha de Paula", "The OxiGuitar contributors"],
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/mateusrdp/oxiguitar-abc",
+  "manual": "https://mateusrdp.github.io/oxiguitar-abc/",
+  "formats": [
+    {
+      "id": "abc",
+      "name": "ABC",
+      "extensions": ["abc"],
+      "read": true,
+      "write": true,
+      "signatures": [
+        { "text": "X:" },
+        { "text": "%abc" },
+        { "text": "%%" },
+        { "text": "% " },
+        { "text": "A:" },
+        { "text": "B:" },
+        { "text": "C:" },
+        { "text": "D:" },
+        { "text": "F:" },
+        { "text": "G:" },
+        { "text": "H:" },
+        { "text": "I:" },
+        { "text": "L:" },
+        { "text": "M:" },
+        { "text": "N:" },
+        { "text": "O:" },
+        { "text": "R:" },
+        { "text": "S:" },
+        { "text": "T:" },
+        { "text": "U:" },
+        { "text": "Z:" },
+        { "hex": "efbbbf583a" },
+        { "hex": "efbbbf25" },
+        { "hex": "0a583a" },
+        { "hex": "0a25" },
+        { "hex": "0d0a583a" },
+        { "hex": "0d0a25" },
+        { "hex": "0a0a583a" },
+        { "hex": "0d0a0d0a583a" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "copy",
+      "name": "Copy as ABC",
+      "description": "Puts the selected bars or beats on the clipboard as ABC, or the bar the caret is in.",
+      "menu": "Page",
+      "edits": false
+    }
+  ],
+  "ui": "ui/abc.slint",
+  "views": [
+    {
+      "id": "songs",
+      "component": "Songbook",
+      "place": "window"
+    }
+  ]
+}

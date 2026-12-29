@@ -3,6 +3,7 @@
 
 # The private test corpus is never committed.
 *.tar.gz
+/corpus/files/
 
 # Editors and systems
 .idea/
@@ -13,7 +14,5 @@ Thumbs.db
 
 /dist/
 
-# Understand Anything analysis artifacts
-.ua/intermediate/
-.ua/tmp/
-.ua/trash-*/
+# The built manual
+/docs/manual/book/
