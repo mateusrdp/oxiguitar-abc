@@ -1,0 +1,37 @@
+%abc-2.1
+% Written for the tests: a little of everything OxiGuitar reads of ABC.
+X:1
+T:Two Guitars and a Kit
+T:A study in "quotes" & caf\'e
+C:Nobody
+O:Nowhere
+R:rock
+Z:The tests
+N:Slowly.
+N:Then faster.
+M:4/4
+L:1/8
+Q:"Allegro" 1/4=132
+%%score [ 1 2 ] 3
+V:1 name="Lead guitar" snm="Ld." clef=treble-8 capo=2
+%%strtab D,A,DGBe
+V:2 name="Bass" snm="Bs." clef=bass-8
+%%strtab E,,A,,D,G,
+V:3 name="Kit" clef=perc
+K:G
+P:A. Intro
+V:1
+%%MIDI program 30
+|: "D5"!f!(dg) !>!f2 !2s!.g2 "^let it ring"!open!e'2 | {g}a2 (3bag !trill!f4 | [1 !p!!<(!GABc!<)! !f![dg]2 z2 :|
+[2 !slide!g4 !//!a4- || [M:6/8][Q:1/4=96] a3 !fermata![DAd]3 & D,6 |
+P:Verse
+[K:Em][M:4/4] !segno!!downbow!e2 !upbow!^d2 =d/d/d/d/ _B2 | [EBeg]8 !fine! |]
+w:One two three_ four * five__ | six se-ven
+V:2
+%%MIDI program 33
+|: D,4 A,,4 | G,,8 | [1 D,4 z4 :| [2 D,8- || [M:6/8] D,6 |
+[K:Em][M:4/4] E,,2 G,,2 A,,2 B,,2 | E,,8 |]
+V:3
+%%MIDI channel 10
+|: [C,,^C,]2 ^F,,2 [D,,^F,,]2 ^F,,2 | C,,2 ^F,,2 D,,2 ^F,,2 | [1 C,,4 z4 :| [2 [C,,^C,]8 || [M:6/8] z6 |
+[M:4/4] C,,2 z2 D,,2 z2 | [C,,^C,]8 |]
