@@ -1,0 +1,52 @@
+%abc-2.1
+% Four small tunes written for these tests.
+C:The OxiGuitar contributors
+I:abc-creator by hand
+M:4/4
+L:1/8
+
+X:1
+T:The Rusty Crab
+R:reel
+Q:1/2=96
+K:Dmix
+|: A2 | "D" d2 fd "G" e2 dB | "D" A2 FA "A7" E2 CE | "D" DFAd "C" =cBAG |1 "G" B2 "A" A2 "D" d2 :|2 "G" B2 "A" c2 "D" d4 ||
+|: "D" f2 af "G" g2 fe | "D" d>e f/e/d "A" e3 A | "G" (3Bcd "D" (3ABd "Em" G2 FE | "A7" C2 E2 "D" D4 :|
+
+X:2
+T:Walking the Lifetimes
+T:a slip jig
+R:slip jig
+M:9/8
+Q:3/8=104
+K:Em
+P:A
+|: e2 B {d}BAG E2 B, | e2 f gfe ~d3 | c2 A AGA c2 e | [1 dBA GFE E3 :| [2 dBA GFE E2 z |]
+P:B
+|: !mf!(gfg) .b2 .g .f2 .e | !>!d3 !trill!d2 c !fermata!B3 | c2 A AGA c2 e | dBA GFE E3 :|
+
+X:3
+T:Borrow Checker's Lullaby
+C:Trad., arr. for two guitars
+M:3/4
+L:1/4
+Q:"Gently" 1/4=80
+%%score [ 1 2 ]
+V:1 name="Melody" clef=treble-8
+%%strtab E,A,DGBe
+V:2 name="Bass" clef=bass-8
+%%strtab E,,A,,D,G,
+K:C
+V:1
+G2 A | c2 B | A3- | A2 z |
+w:Hush now, pro-gram, sleep_
+W:Hush now, little program,
+W:nobody owns you tonight.
+V:2
+C,2 G,, | A,,2 E,, | F,,3 | [G,,D,]3 |
+
+X:4
+T:Notes Without a Home
+M:none
+K:clef=treble
+C D E F | G4 | A B c d e | c6 |]

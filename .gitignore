@@ -3,6 +3,7 @@
 
 # The private test corpus is never committed.
 *.tar.gz
+/corpus/files/
 
 # Editors and systems
 .idea/
@@ -12,3 +13,6 @@
 Thumbs.db
 
 /dist/
+
+# The built manual
+/docs/manual/book/

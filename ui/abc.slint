@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
+
+// Asked when a file holds more than one song (src/chooser.rs).
+
+import { Button, ComboBox } from "std-widgets.slint";
+
+export component Songbook inherits Window {
+    title: "Songbook";
+    in property <[string]> songs;
+    in-out property <int> picked;
+    callback open(int);
+    callback cancel();
+
+    forward-focus: list;
+    // The open list is drawn inside the window: room for up to 8 songs of it.
+    preferred-height: 72px + min(root.songs.length, 8) * 40px;
+
+    VerticalLayout {
+        padding: 12px;
+        spacing: 12px;
+        Text {
+            text: "This file has \{root.songs.length} songs. Which one do you want to open?";
+        }
+        list := ComboBox {
+            min-width: 360px;
+            model: root.songs;
+            current-index <=> root.picked;
+            accessible-label: "Song";
+        }
+        Rectangle { }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 8px;
+            Button {
+                text: "Open";
+                primary: true;
+                clicked => { root.open(root.picked); }
+            }
+            Button {
+                text: "Cancel";
+                clicked => { root.cancel(); }
+            }
+        }
+    }
+}

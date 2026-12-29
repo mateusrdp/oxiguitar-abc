@@ -1,0 +1,10 @@
+{
+  "repository": "mateusrdp/oxiguitar-abc",
+  "plugins": [
+    {"name": "abc", "package": "oxiguitar-abc-plugin", "library": "oxiguitar_abc_plugin"}
+  ],
+  "corpus": {
+    "uses": true,
+    "through_core": {"extensions": ["abc"], "write_as": ["abc"], "readers": ["guitarpro"]}
+  }
+}
