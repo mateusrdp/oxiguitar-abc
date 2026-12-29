@@ -13,6 +13,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
+oxiguitar-abc = { path = "../crates/oxiguitar-abc" }
 oxiguitar-abc-plugin = { path = ".." }
 
 # Its own workspace, so the main one never builds libFuzzer.
