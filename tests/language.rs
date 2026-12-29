@@ -175,6 +175,9 @@ fn fields_change_what_comes_next() {
     assert_eq!(score.initial_tempo, 100.0);
     // A tempo in dotted quarters is as fast in quarters.
     assert_eq!(bars[2].tempo_changes[0].bpm, 90.0);
+    // One that nobody wrote is not for a page to show.
+    let hides = |text: &str| read(text, 0).unwrap().hidden.tempo;
+    assert!(hides("K:C\nC |") && !hides("Q:1/4=100\nK:C\nC |"));
 }
 
 #[test]

@@ -79,7 +79,8 @@ pub struct Imported {
 /// ([`copy()`]) hides all of it, so that it looks like its bars alone.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Hidden {
-    /// The tempo it starts in: `%%printtempo 0`.
+    /// The tempo it starts in: `%%printtempo 0`, or the text gives none and
+    /// it is only OxiGuitar's usual one.
     pub tempo: bool,
     /// The numbers of the bars: `%%barnumbers -1`.
     pub bar_numbers: bool,

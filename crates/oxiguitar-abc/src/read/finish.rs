@@ -42,6 +42,8 @@ pub(super) fn finish(mut reader: Reader) -> Imported {
     if let Some(tempo) = reader.tempo.take() {
         score.initial_tempo = tempo.bpm.unwrap_or(score.initial_tempo);
         score.tempo_label = tempo.label;
+    } else {
+        reader.hidden.tempo = true;
     }
     // In the order of the score, so that the first voice speaks for the bars
     // all of them share.
