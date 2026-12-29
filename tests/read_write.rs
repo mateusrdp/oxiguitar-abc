@@ -6,8 +6,9 @@
 
 use oxiguitar_abc::{read, songs, write};
 use oxiguitar_model::{
-    Bar, Beat, BeatKind, Bend, ChordDiagram, Color, Duration, Dynamic, MasterBar, Note, NotePlace,
-    NoteValue, Pitch, Ratio, Score, Staff, TempoChange, Track, TripletFeel, Tuplet, Voice,
+    Bar, Beat, BeatKind, Bend, ChordDiagram, Clef, Color, Duration, Dynamic, MasterBar, Note,
+    NotePlace, NoteValue, Pitch, Ratio, Score, Staff, TempoChange, Track, TripletFeel, Tuplet,
+    Voice,
 };
 
 const FIXTURES: [&str; 2] = [
@@ -254,6 +255,20 @@ fn what_abc_lacks_is_named() {
             "{lost} is not named in {losses:#?}"
         );
     }
+}
+
+/// In ABC a percussion clef makes a voice a drum's.
+#[test]
+fn notes_with_a_percussion_clef_stay_notes() {
+    let mut song = guitar(vec![vec![beat(NoteValue::Whole, &[(3, 0)])]]);
+    song.tracks[0].staves[0].bars[0].clef = Clef::Neutral;
+    let back = trip(&song);
+    assert!(!back.tracks[0].instrument.percussion);
+    assert_eq!(back.tracks[0].staves[0].bars[0].clef, Clef::Treble);
+    assert!(
+        sounds(&back).tracks[0].staves[0].bars[0].voices
+            == sounds(&song).tracks[0].staves[0].bars[0].voices
+    );
 }
 
 /// A pitch without a string, in a track that has some.

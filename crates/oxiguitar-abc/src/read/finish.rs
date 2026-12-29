@@ -311,7 +311,11 @@ fn track(
             ..Staff::default()
         };
         for bar in 0..count {
-            let filled = fill(reader, &mut out.chords, voices, bar, at);
+            let mut filled = fill(reader, &mut out.chords, voices, bar, at);
+            // A percussion clef, but another channel than the drums'.
+            if filled.clef == Clef::Neutral && !instrument.percussion {
+                filled.clef = Clef::Treble;
+            }
             staff.bars.push(filled);
         }
         trills(reader, &mut staff, voices, at);

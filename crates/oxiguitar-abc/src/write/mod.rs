@@ -34,6 +34,17 @@ struct Part<'a> {
     voice: usize,
 }
 
+impl Part<'_> {
+    /// The clef of a bar. ABC's percussion clef makes a voice a drum's, so
+    /// notes can't have it.
+    fn clef(&self, bar: usize) -> Clef {
+        match self.staff.bars.get(bar).map_or(Clef::Treble, |b| b.clef) {
+            Clef::Neutral if !self.track.instrument.percussion => Clef::Treble,
+            clef => clef,
+        }
+    }
+}
+
 struct Writer<'a> {
     score: &'a Score,
     log: Log,
@@ -172,7 +183,7 @@ impl<'a> Writer<'a> {
             }
         }
         let staff = part.staff;
-        let first = staff.bars.first().map_or(Clef::Treble, |b| b.clef);
+        let first = part.clef(0);
         add("clef", clef(first).to_owned());
         if staff.transposition != 0 {
             add("transpose", (-i32::from(staff.transposition)).to_string());
@@ -344,11 +355,9 @@ impl<'a> Writer<'a> {
             if masters[previous].key_signature != master.key_signature {
                 out.push_str(&format!("[K:{}]", key::name(master.key_signature)));
             }
-            let clefs = |bar: usize| part.staff.bars.get(bar).map(|b| b.clef);
-            if let (Some(a), Some(b)) = (clefs(previous), clefs(bar))
-                && a != b
-            {
-                out.push_str(&format!("[K:clef={}]", clef(b)));
+            let now = part.clef(bar);
+            if now != part.clef(previous) {
+                out.push_str(&format!("[K:clef={}]", clef(now)));
             }
         }
         if leads {

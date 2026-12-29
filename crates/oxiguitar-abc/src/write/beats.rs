@@ -415,7 +415,7 @@ impl Writer<'_> {
     fn notes(&mut self, at: At<'_>, beat: &Beat, next: Option<&Beat>, state: &mut State) -> String {
         let At { part, bar, here } = at;
         let key = self.score.master_bars[bar].key_signature;
-        let clef = part.staff.bars.get(bar).map_or(Clef::Treble, |b| b.clef);
+        let clef = part.clef(bar);
         let sound = |note: &Note| match note.place {
             NotePlace::Pitched(pitch) => Some(pitch),
             NotePlace::Fretted { string, fret } => part.staff.pitch_of(string, fret),
